@@ -158,7 +158,49 @@
     ],
     "globalDependencies": [
       {
-        "admin": ">=7.0.0"
+        "admin": ">=7.6.17"
+      }
+    ],
+    "messages": [
+      {
+        "condition": {
+          "operand": "and",
+          "rules": [
+            "oldVersion<1.0.0",
+            "newVersion>=1.0.0"
+          ]
+        },
+        "title": {
+          "en": "Important notice",
+          "de": "Wichtiger Hinweis",
+          "ru": "Важное уведомление",
+          "pt": "Aviso importante",
+          "nl": "Belangrijke mededeling",
+          "fr": "Avis important",
+          "it": "Avviso importante",
+          "es": "Aviso importante",
+          "pl": "Ważna informacja",
+          "uk": "Важливе повідомлення",
+          "zh-cn": "重要通知"
+        },
+        "text": {
+          "en": "Version 1.0.0 and newer requires Node.js >= 22.19, js-controller >= 6.0.11 and admin >= 7.6.17. Please check your system before updating.",
+          "de": "Ab Version 1.0.0 werden Node.js >= 22.19, js-controller >= 6.0.11 und admin >= 7.6.17 benötigt. Bitte prüfe dein System vor dem Update.",
+          "ru": "Для версии 1.0.0 и новее требуются Node.js >= 22.19, js-controller >= 6.0.11 и admin >= 7.6.17. Пожалуйста, проверьте свою систему перед обновлением.",
+          "pt": "A versão 1.0.0 e posteriores requerem Node.js >= 22.19, js-controller >= 6.0.11 e admin >= 7.6.17. Verifique o seu sistema antes de atualizar.",
+          "nl": "Versie 1.0.0 en nieuwer vereist Node.js >= 22.19, js-controller >= 6.0.11 en admin >= 7.6.17. Controleer uw systeem voordat u bijwerkt.",
+          "fr": "La version 1.0.0 et les versions ultérieures nécessitent Node.js >= 22.19, js-controller >= 6.0.11 et admin >= 7.6.17. Veuillez vérifier votre système avant la mise à jour.",
+          "it": "La versione 1.0.0 e successive richiede Node.js >= 22.19, js-controller >= 6.0.11 e admin >= 7.6.17. Controlla il tuo sistema prima dell'aggiornamento.",
+          "es": "La versión 1.0.0 y posteriores requieren Node.js >= 22.19, js-controller >= 6.0.11 y admin >= 7.6.17. Compruebe su sistema antes de actualizar.",
+          "pl": "Wersja 1.0.0 i nowsze wymagają Node.js >= 22.19, js-controller >= 6.0.11 i admin >= 7.6.17. Przed aktualizacją sprawdź swój system.",
+          "uk": "Для версії 1.0.0 і новіших потрібні Node.js >= 22.19, js-controller >= 6.0.11 та admin >= 7.6.17. Будь ласка, перевірте свою систему перед оновленням.",
+          "zh-cn": "1.0.0 及更高版本需要 Node.js >= 22.19、js-controller >= 6.0.11 和 admin >= 7.6.17。更新前请检查您的系统。"
+        },
+        "level": "warn",
+        "buttons": [
+          "agree",
+          "cancel"
+        ]
       }
     ],
     "plugins": {
