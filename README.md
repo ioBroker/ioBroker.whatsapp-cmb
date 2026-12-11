@@ -54,6 +54,10 @@ If you want to send emojis please refer to https://www.callmebot.com/uncategoriz
 	### **WORK IN PROGRESS**
 -->
 ## Changelog
+### **WORK IN PROGRESS**
+- (bluefox) Updated admin dependency to >= 7.6.17 (#290)
+- (bluefox) Added an update notice for users coming from 0.x (#290)
+
 ### 1.2.0 (2026-11-23)
 - (bluefox) Added the standard commands of the shared catalog: message.send (`send` also takes `recipient` and answers `ok` and `sent` besides `result`), message.getRecipients (`getRecipients`: the phone number of the settings); `send` without API key and unknown commands are answered with an error, a network error as text
 
