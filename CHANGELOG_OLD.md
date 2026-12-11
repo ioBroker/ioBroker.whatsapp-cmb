@@ -1,4 +1,7 @@
 # Older changes
+## 0.2.3 (2022-08-29)
+* (Apollon77) Refer to website for current phone number
+
 ## 0.2.2 (2022-03-27)
 * (Apollon77) Fix message encoding
 

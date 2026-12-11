@@ -54,7 +54,7 @@ If you want to send emojis please refer to https://www.callmebot.com/uncategoriz
 	### **WORK IN PROGRESS**
 -->
 ## Changelog
-### **WORK IN PROGRESS**
+### 1.2.1 (2026-12-11)
 - (bluefox) Updated admin dependency to >= 7.6.17 (#290)
 - (bluefox) Added an update notice for users coming from 0.x (#290)
 
@@ -75,9 +75,6 @@ If you want to send emojis please refer to https://www.callmebot.com/uncategoriz
 ### 0.3.0 (2024-05-25)
 * Important: Node.js 18 and js-controller 5.0.19 is required at least
 * (Sneak-L8) Treats all response codes other than 200 as errors
-
-### 0.2.3 (2022-08-29)
-* (Apollon77) Refer to website for current phone number
 
 [Older changelogs can be found there](CHANGELOG_OLD.md)
 

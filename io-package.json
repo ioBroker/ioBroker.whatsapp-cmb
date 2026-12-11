@@ -1,8 +1,21 @@
 {
   "common": {
     "name": "whatsapp-cmb",
-    "version": "1.2.0",
+    "version": "1.2.1",
     "news": {
+      "1.2.1": {
+        "en": "Updated admin dependency to >= 7.6.17 (#290)\nAdded an update notice for users coming from 0.x (#290)",
+        "de": "Admin-Abhängigkeit aktualisiert auf >= 7.6.17 (#290)\nAktualisierungshinweis für Nutzer von 0.x hinzugefügt (#290)",
+        "ru": "Зависимость администратора обновлена до >= 7.6.17 (#290)\nДобавлено уведомление об обновлении для пользователей, вышедших из версии 0.x (#290)",
+        "pt": "Atualizou a dependência admin para >= 7.6.17 (#290)\nAdicionado um aviso para usuários da 0.x (#290)",
+        "nl": "Beheerdersafhankelijkheid bijgewerkt naar >= 7.6.17 (#290)\nEen updatebericht toegevoegd voor gebruikers van 0.x (#290)",
+        "fr": "Dépendance admin mise à jour à >= 7.6.17 (#290)\nAjout d'un avis pour les utilisateurs de 0.x (#290)",
+        "it": "Dipendenza admin aggiornata a >= 7.6.17 (#290)\nAggiunto un avviso per gli utenti di 0.x (#290)",
+        "es": "Se actualizó la dependencia admin a >= 7.6.17 (#290)\nSe ha añadido un aviso de actualización para los usuarios de 0.x (#290)",
+        "pl": "Zaktualizowano zależność administratora do >= 7.6.17 (#290)\nDodano powiadomienie o aktualizacji dla użytkowników pochodzących z 0.x (#290)",
+        "uk": "Оновлена залежність адміністратора до >= 7.6.17 (#290)\nДодано повідомлення про оновлення для користувачів, що надходять з 0.x (#290)",
+        "zh-cn": "将管理员依赖项更新为 >= 7.6.17 (#290)\n为来自 0.x 的用户添加了更新通知 (#290)"
+      },
       "1.2.0": {
         "en": "Added the standard commands of the shared catalog: message.send (`send` also takes `recipient` and answers `ok` and `sent` besides `result`), message.getRecipients (`getRecipients`: the phone number of the settings); `send` without API key and unknown commands are answered with an error, a network error as text",
         "de": "Standardbefehle des gemeinsamen Katalogs hinzugefügt: message.send (`send` nimmt auch `empfänger` und antwortet auf `ok` und `sent` außer `result`), message.getRecipients (`getRecipients`: die Telefonnummer der Einstellungen); `send` ohne API-Schlüssel und unbekannte Befehle werden mit einem Netzwerkfehler als Text beantwortet",
@@ -80,19 +93,6 @@
         "pl": "Napraw kodowanie wiadomości",
         "zh-cn": "修复消息编码",
         "uk": "Виправити кодування повідомлень"
-      },
-      "0.2.1": {
-        "en": "Add Emoticons support\nAdd Sentry for crash reporting",
-        "de": "Unterstützung für Emoticons hinzufügen\nFügen Sie Sentry für Absturzberichte hinzu",
-        "ru": "Добавить поддержку смайликов\nДобавьте Sentry для отчетов о сбоях",
-        "pt": "Suporte para adicionar emoticons\nAdicionar Sentinela para relatórios de falhas",
-        "nl": "Ondersteuning voor emoticons toevoegen\nSentry toevoegen voor crashrapportage",
-        "fr": "Ajouter la prise en charge des émoticônes\nAjouter Sentry pour les rapports de plantage",
-        "it": "Aggiungi il supporto per le emoticon\nAggiungi Sentinella per la segnalazione degli arresti anomali",
-        "es": "Agregar compatibilidad con emoticonos\nAgregar Sentry para informes de fallas",
-        "pl": "Obsługa dodawania emotikonów\nDodaj Sentry do zgłaszania awarii",
-        "zh-cn": "添加表情支持\n添加 Sentry 以进行崩溃报告",
-        "uk": "Додайте підтримку смайлів\nДодайте Sentry для звітування про збої"
       }
     },
     "titleLang": {
