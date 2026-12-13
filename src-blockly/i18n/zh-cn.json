@@ -1,3 +1,13 @@
 {
-    "whatsapp-cmb_tooltip": "通过CallMeBot API将消息发送到WhatsApp"
+    "whatsapp-cmb": "WhatsApp CMB",
+    "whatsapp-cmb_message": "消息",
+    "whatsapp-cmb_phone": "收件人（可选）",
+    "whatsapp-cmb_anyInstance": "所有实例",
+    "whatsapp-cmb_tooltip": "通过 CallMeBot API 向 WhatsApp 发送消息",
+    "whatsapp-cmb_log": "日志级别",
+    "whatsapp-cmb_log_none": "无",
+    "whatsapp-cmb_log_info": "信息",
+    "whatsapp-cmb_log_debug": "调试",
+    "whatsapp-cmb_log_warn": "警告",
+    "whatsapp-cmb_log_error": "错误"
 }

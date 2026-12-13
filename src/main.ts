@@ -3,6 +3,9 @@ import axios from 'axios';
 
 import { COMMANDS, HELP } from './lib/help';
 
+/** Start of a value that js-controller encrypted with a current system secret (48 hex digits) */
+const ENCRYPTED_PREFIX = '$/aes-192-cbc:';
+
 /** Payload of the `send` command. A plain string is accepted as well and treated as `text` */
 interface SendMessagePayload {
     text?: string;
@@ -15,18 +18,50 @@ class WhatsappCmbAdapter extends utils.Adapter {
     public constructor(options: Partial<utils.AdapterOptions> = {}) {
         super({ ...options, name: 'whatsapp-cmb' });
 
-        this.on('ready', () => this.onReady());
+        this.on('ready', () => void this.onReady());
         this.on('stateChange', (id, state) => this.onStateChange(id, state));
         this.on('message', obj => this.onMessage(obj));
     }
 
-    private onReady(): void {
+    private async onReady(): Promise<void> {
+        try {
+            await this.migrateApiKey();
+        } catch (e) {
+            this.log.warn(`Cannot store the API key encrypted: ${(e as Error).message}`);
+        }
+
         if (!this.config.apikey) {
             this.log.warn('APIKEY is not provided. No messages will be sent');
             return;
         }
 
         void this.subscribeStatesAsync('sendMessage');
+    }
+
+    /**
+     * Up to 1.2.1 the API key was stored in plain text. Since it is listed in `encryptedNative`, js-controller
+     * decrypts it at start, and a plain value becomes garbage. Such a value is taken as it is and stored encrypted;
+     * js-controller restarts the instance then, with the encrypted key.
+     */
+    private async migrateApiKey(): Promise<void> {
+        const obj = await this.getForeignObjectAsync(`system.adapter.${this.namespace}`);
+        const stored: unknown = obj?.native?.apikey;
+        if (!obj || typeof stored !== 'string' || !stored || stored.startsWith(ENCRYPTED_PREFIX)) {
+            return;
+        }
+        // A CallMeBot key consists of digits, its legacy (XOR) encryption never does: a value that decrypts to
+        // digits is encrypted already, a value of digits is plain text
+        const isKey = (value: string): boolean => /^\d+$/.test(value.trim());
+        if (isKey(this.config.apikey)) {
+            return;
+        }
+        // With a current system secret admin and js-controller encrypt with AES, so a value without its prefix is plain
+        if (!isKey(stored) && !this.encrypt('-').startsWith(ENCRYPTED_PREFIX)) {
+            return;
+        }
+        this.config.apikey = stored;
+        this.log.info('The API key is stored encrypted from now on');
+        await this.extendForeignObjectAsync(obj._id, { native: { apikey: this.encrypt(stored) } });
     }
 
     private onStateChange(_id: string, state: ioBroker.State | null | undefined): void {
@@ -117,7 +152,8 @@ class WhatsappCmbAdapter extends utils.Adapter {
         emojies?.forEach(em => (message = message!.replace(em, decodeURIComponent(em))));
 
         const url = `https://api.callmebot.com/whatsapp.php?phone=${phoneNumber}&text=${message}&apikey=${this.config.apikey}&source=iobroker`;
-        this.log.debug(`Call ${url}`);
+        // without the API key: it is a secret
+        this.log.debug(`Call ${url.replace(/([?&]apikey=)[^&]*/, '$1***')}`);
 
         // Like `request` before: every status is delivered and evaluated here; the body stays a raw string
         const response = await axios.get<string>(url, { responseType: 'text', validateStatus: () => true });

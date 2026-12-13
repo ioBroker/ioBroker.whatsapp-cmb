@@ -49,11 +49,16 @@ parameters for AI agents (e.g. ioBroker.pi-agent) and script authors, and the li
 
 If you want to send emojis please refer to https://www.callmebot.com/uncategorized/how-to-use-emoticos-with-the-api/
 
-<!--
-	Placeholder for the next version (at the beginning of the line):
-	### **WORK IN PROGRESS**
--->
 ## Changelog
+<!--
+    Placeholder for the next version (at the beginning of the line):
+    ### **WORK IN PROGRESS**
+-->
+### **WORK IN PROGRESS**
+- (@GermanBluefox) The API key is stored encrypted and hidden from other adapters (`encryptedNative`, `protectedNative`); a key stored in plain text by an older version is encrypted at the first start. It is no longer written into the debug log, and the settings show it as a password field
+- (@GermanBluefox) Corrected and completed the translations of the Blockly block (the recipient was called "user name" in several languages; Ukrainian and Chinese were missing)
+- (@GermanBluefox) Updated admin dependency to >= 7.6.20
+
 ### 1.2.1 (2026-12-11)
 - (bluefox) Updated admin dependency to >= 7.6.17 (#290)
 - (bluefox) Added an update notice for users coming from 0.x (#290)

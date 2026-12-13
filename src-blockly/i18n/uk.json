@@ -1,1 +1,13 @@
-{}
+{
+    "whatsapp-cmb": "WhatsApp CMB",
+    "whatsapp-cmb_message": "повідомлення",
+    "whatsapp-cmb_phone": "Одержувач (необов'язково)",
+    "whatsapp-cmb_anyInstance": "усі екземпляри",
+    "whatsapp-cmb_tooltip": "Надіслати повідомлення у WhatsApp через CallMeBot API",
+    "whatsapp-cmb_log": "рівень журналу",
+    "whatsapp-cmb_log_none": "немає",
+    "whatsapp-cmb_log_info": "інфо",
+    "whatsapp-cmb_log_debug": "налагодження",
+    "whatsapp-cmb_log_warn": "попередження",
+    "whatsapp-cmb_log_error": "помилка"
+}

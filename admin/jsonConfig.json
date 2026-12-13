@@ -13,7 +13,8 @@
             "xl": 12
         },
         "apikey": {
-            "type": "text",
+            "type": "password",
+            "visible": true,
             "label": "API key",
             "newLine": true,
             "xs": 12,
