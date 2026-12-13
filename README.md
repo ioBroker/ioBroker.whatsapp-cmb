@@ -54,7 +54,7 @@ If you want to send emojis please refer to https://www.callmebot.com/uncategoriz
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
-### **WORK IN PROGRESS**
+### 1.2.2 (2026-12-13)
 - (@GermanBluefox) The API key is stored encrypted and hidden from other adapters (`encryptedNative`, `protectedNative`); a key stored in plain text by an older version is encrypted at the first start. It is no longer written into the debug log, and the settings show it as a password field
 - (@GermanBluefox) Corrected and completed the translations of the Blockly block (the recipient was called "user name" in several languages; Ukrainian and Chinese were missing)
 - (@GermanBluefox) Updated admin dependency to >= 7.6.20
@@ -76,10 +76,6 @@ If you want to send emojis please refer to https://www.callmebot.com/uncategoriz
 - (bluefox) Replaced the deprecated `request` package with `axios`
 - (bluefox) The Blockly block was migrated to TypeScript and works again with the current Blockly editor
 - (bluefox) Blockly: an empty message no longer breaks the script, the log shows the phone number value
-
-### 0.3.0 (2024-05-25)
-* Important: Node.js 18 and js-controller 5.0.19 is required at least
-* (Sneak-L8) Treats all response codes other than 200 as errors
 
 [Older changelogs can be found there](CHANGELOG_OLD.md)
 
