@@ -36,7 +36,7 @@
     "@types/node": "^22.20.7",
     "blockly": "^13.5.0",
     "esbuild": "^0.28.2",
-    "typescript": "~6.0.3"
+    "typescript": "~7.0.2"
   },
   "main": "build/main.js",
   "files": [
