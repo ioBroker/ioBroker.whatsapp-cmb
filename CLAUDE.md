@@ -19,6 +19,7 @@ npm run check                             # type check only: src/, tasks.ts, src
 npm run lint                              # eslint (@iobroker/eslint-config, flat config)
 npx eslint -c eslint.config.mjs --fix src # autofix + prettier formatting
 
+npm run test:unit                         # evaluation of the CallMeBot answers (no build needed)
 npm run test:package                      # validates package.json / io-package.json / admin JSON (fast)
 npm run test:integration                  # starts a real js-controller + adapter instance
 npm run translate                         # translate-adapter, en.json is the reference
@@ -50,7 +51,7 @@ There is deliberately **no `prepare` script** — `npm ci`/`npm install` does no
 
 - Missing phone number in `send` → warns and still answers `{ result: 'Message sent' }`.
 - The emoji handling in `sendMessageToWhatsApp` only reverts double encoding of emojis the user typed already URL-encoded (`%F0%9F...`); real emoji characters are sent normally encoded.
-- A send fails if the HTTP status is not 200 **or** the body contains `ERROR`. The rejection value is the body string or the status code (not an `Error`), and it is passed through as `error` in the `sendTo` answer. axios is called with `validateStatus: () => true` and `responseType: 'text'` to mirror the old `request` behavior.
+- A send fails if the HTTP status is not 200 **or** the body contains `ERROR` or `Message not sent` (exhausted quota, HTTP 200); the text of the message, which CallMeBot repeats in the body, is ignored (`src/lib/response.ts`). The rejection value is the body string or the status code (not an `Error`), and it is passed through as `error` in the `sendTo` answer. axios is called with `validateStatus: () => true` and `responseType: 'text'` to mirror the old `request` behavior.
 - `apikey` is stored as string (the old HTML admin saved it as text even though the input was numeric); `jsonConfig` uses a `text` field for that reason.
 
 ## Conventions

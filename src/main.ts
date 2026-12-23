@@ -2,6 +2,10 @@ import * as utils from '@iobroker/adapter-core';
 import axios from 'axios';
 
 import { COMMANDS, HELP } from './lib/help';
+import { getSendError } from './lib/response';
+
+/** CallMeBot answers within a few seconds. Without a timeout a hanging request would never be answered */
+const REQUEST_TIMEOUT = 30_000;
 
 /** Start of a value that js-controller encrypted with a current system secret (48 hex digits) */
 const ENCRYPTED_PREFIX = '$/aes-192-cbc:';
@@ -136,7 +140,7 @@ class WhatsappCmbAdapter extends utils.Adapter {
 
     /**
      * Sends the message via the CallMeBot API.
-     * Rejects with the transport error, the response body (if it contains "ERROR") or the HTTP status code.
+     * Rejects with the transport error or the reason why CallMeBot did not send the message (see `getSendError`).
      */
     private async sendMessageToWhatsApp(message: string | undefined, phoneNumber?: string): Promise<void> {
         if (!message) {
@@ -144,6 +148,7 @@ class WhatsappCmbAdapter extends utils.Adapter {
         }
         phoneNumber ||= this.config.defaultPhone;
 
+        const text = message;
         message = encodeURIComponent(message);
         // Detect Emojies after encoding, and reverse encoding for them again.
         // This only matches emojis that were written already URL-encoded (e.g. `%F0%9F%98%80`) into the text.
@@ -156,7 +161,11 @@ class WhatsappCmbAdapter extends utils.Adapter {
         this.log.debug(`Call ${url.replace(/([?&]apikey=)[^&]*/, '$1***')}`);
 
         // Like `request` before: every status is delivered and evaluated here; the body stays a raw string
-        const response = await axios.get<string>(url, { responseType: 'text', validateStatus: () => true });
+        const response = await axios.get<string>(url, {
+            responseType: 'text',
+            timeout: REQUEST_TIMEOUT,
+            validateStatus: () => true,
+        });
         const body = response.data;
         this.log.debug(body);
         // 201 - wrong parameters
@@ -169,9 +178,10 @@ class WhatsappCmbAdapter extends utils.Adapter {
         // 208 - Your number is in Pause.
         // 209 - Quota exceeded
         // 210 - Messaged queued to be sent later
-        if (response.status !== 200 || body?.includes('ERROR')) {
+        const error = getSendError(response.status, body, text);
+        if (error !== null) {
             // eslint-disable-next-line @typescript-eslint/only-throw-error
-            throw body || response.status;
+            throw error;
         }
     }
 }
