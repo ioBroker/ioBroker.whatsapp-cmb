@@ -45,7 +45,7 @@ There is deliberately **no `prepare` script** — `npm ci`/`npm install` does no
 ### Two ways to send
 
 - **State** `whatsapp-cmb.<n>.sendMessage` (instance object from `io-package.json`): a non-ack write with a truthy value sends `String(val)` to `defaultPhone`. Only subscribed when an `apikey` is configured.
-- **Message** `sendTo('whatsapp-cmb.0', 'send', { text, phone? })` or `sendTo(..., 'send', 'text')`. Answers `{ result: 'Message sent' }` or `{ error }`. Messages are ignored completely (no answer) if `apikey` is empty — that is why the integration test has no `sendTo` test.
+- **Message** `sendTo('whatsapp-cmb.0', 'send', { text, phone? })` or `sendTo(..., 'send', 'text')`. Answers `{ result: 'Message sent' }` or `{ error }`. Without an `apikey` the answer is `{ error, reason: 'NOT_CONFIGURED' }`, unknown commands get `NOT_SUPPORTED`. `help` and `getRecipients` work without an `apikey`; the full list of commands is in `src/lib/help.ts`, keep it in sync with `onMessage`.
 
 ### Intentional legacy behavior (do not "fix" silently)
 

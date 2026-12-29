@@ -18,6 +18,14 @@ interface SendMessagePayload {
     recipient?: string | number;
 }
 
+/** Entry of the answer of `getRecipients` (message.getRecipients of the shared catalog) */
+interface Recipient {
+    id: string;
+    name: string;
+    kind: 'user';
+    default: boolean;
+}
+
 class WhatsappCmbAdapter extends utils.Adapter {
     public constructor(options: Partial<utils.AdapterOptions> = {}) {
         super({ ...options, name: 'whatsapp-cmb' });
@@ -69,72 +77,83 @@ class WhatsappCmbAdapter extends utils.Adapter {
     }
 
     private onStateChange(_id: string, state: ioBroker.State | null | undefined): void {
-        if (state && !state.ack && state.val && this.config.apikey) {
-            if (this.config.defaultPhone) {
-                this.log.debug(`Sending message "${state.val}" to default number "${this.config.defaultPhone}"`);
-                this.sendMessageToWhatsApp(String(state.val))
-                    .then(() => this.log.debug(`Successfully sent`))
-                    .catch(err => this.log.error(`Cannot send message: ${err}`));
-            } else {
-                this.log.error('Please set the default phone number.');
-            }
+        if (!state || state.ack || !state.val || !this.config.apikey) {
+            return;
         }
+        if (!this.config.defaultPhone) {
+            this.log.error('Please set the default phone number.');
+            return;
+        }
+
+        this.log.debug(`Sending message "${state.val}" to default number "${this.config.defaultPhone}"`);
+        this.sendMessageToWhatsApp(String(state.val))
+            .then(() => this.log.debug(`Successfully sent`))
+            .catch(err => this.log.error(`Cannot send message: ${err}`));
     }
 
     private onMessage(obj: ioBroker.Message): void {
-        if (obj?.command === 'help') {
-            // A description of all commands for AI agents and scripts; works also without the API key
-            if (obj.callback) {
-                this.sendTo(obj.from, obj.command, { help: HELP, commands: COMMANDS }, obj.callback);
-            }
-        } else if (obj?.command === 'getRecipients') {
-            // message.getRecipients of the shared catalog: the phone number of the settings, nothing is sent
-            if (obj.callback) {
-                const phone = this.config.defaultPhone;
-                const recipients = phone ? [{ id: phone, name: phone, kind: 'user', default: true }] : [];
-                this.sendTo(obj.from, obj.command, { recipients }, obj.callback);
-            }
-        } else if (typeof obj === 'object' && obj.message && this.config.apikey && obj.command === 'send') {
-            const message: SendMessagePayload =
-                typeof obj.message !== 'object' ? { text: obj.message } : (obj.message as SendMessagePayload);
-            message.phone ||= (message.recipient ? String(message.recipient) : '') || this.config.defaultPhone;
+        switch (obj?.command) {
+            case 'help':
+                // A description of all commands for AI agents and scripts; works also without the API key
+                this.reply(obj, { help: HELP, commands: COMMANDS });
+                break;
+            case 'getRecipients':
+                // message.getRecipients of the shared catalog: the phone number of the settings, nothing is sent
+                this.reply(obj, { recipients: this.getRecipients() });
+                break;
+            case 'send':
+                void this.onSendCommand(obj);
+                break;
+            default:
+                this.reply(obj, { error: `Unknown command "${obj?.command}"`, reason: 'NOT_SUPPORTED' });
+        }
+    }
 
-            if (!message.phone) {
-                this.log.warn('Default phone number is not provided!');
-                // Legacy: reports success although nothing was sent. Kept to not break existing scripts;
-                // sent: 0 (message.send of the shared catalog) tells that nothing went out.
-                if (obj.callback) {
-                    this.sendTo(obj.from, obj.command, { result: 'Message sent', ok: true, sent: 0 }, obj.callback);
-                }
-                return;
-            }
-
-            this.log.info(`Send ${message.text} to ${message.phone}`);
-
-            this.sendMessageToWhatsApp(message.text, message.phone)
-                .then(() => {
-                    if (obj.callback) {
-                        // result as before; ok and sent of message.send (a message without text is not sent)
-                        const answer = { result: 'Message sent', ok: true, sent: message.text ? 1 : 0 };
-                        this.sendTo(obj.from, obj.command, answer, obj.callback);
-                    }
-                })
-                .catch(err => {
-                    this.log.error(`Cannot send message: ${err}`);
-                    if (obj.callback) {
-                        // As text: an Error object arrives as {} (or, from axios, with the URL and the API key)
-                        const error = err instanceof Error ? err.message : String(err);
-                        this.sendTo(obj.from, obj.command, { error }, obj.callback);
-                    }
-                });
-        } else if (obj?.callback) {
-            let answer = { error: `Unknown command "${obj.command}"`, reason: 'NOT_SUPPORTED' };
-            if (obj.command === 'send') {
-                answer = this.config.apikey
-                    ? { error: 'The text is missing', reason: 'BAD_REQUEST' }
-                    : { error: 'No API key in the settings', reason: 'NOT_CONFIGURED' };
-            }
+    /** Answers a message, if the sender waits for an answer */
+    private reply(obj: ioBroker.Message, answer: Record<string, unknown>): void {
+        if (obj?.callback) {
             this.sendTo(obj.from, obj.command, answer, obj.callback);
+        }
+    }
+
+    private getRecipients(): Recipient[] {
+        const phone = this.config.defaultPhone;
+        return phone ? [{ id: phone, name: phone, kind: 'user', default: true }] : [];
+    }
+
+    /** `send`: message.send of the shared catalog */
+    private async onSendCommand(obj: ioBroker.Message): Promise<void> {
+        if (!this.config.apikey) {
+            this.reply(obj, { error: 'No API key in the settings', reason: 'NOT_CONFIGURED' });
+            return;
+        }
+        if (!obj.message) {
+            this.reply(obj, { error: 'The text is missing', reason: 'BAD_REQUEST' });
+            return;
+        }
+
+        const { text, phone, recipient }: SendMessagePayload =
+            typeof obj.message === 'object' ? (obj.message as SendMessagePayload) : { text: obj.message };
+        const phoneNumber = phone || (recipient ? String(recipient) : '') || this.config.defaultPhone;
+
+        if (!phoneNumber) {
+            this.log.warn('Default phone number is not provided!');
+            // Legacy: reports success although nothing was sent. Kept to not break existing scripts;
+            // sent: 0 (message.send of the shared catalog) tells that nothing went out.
+            this.reply(obj, { result: 'Message sent', ok: true, sent: 0 });
+            return;
+        }
+
+        this.log.info(`Send ${text} to ${phoneNumber}`);
+
+        try {
+            await this.sendMessageToWhatsApp(text, phoneNumber);
+            // result as before; ok and sent of message.send (a message without text is not sent)
+            this.reply(obj, { result: 'Message sent', ok: true, sent: text ? 1 : 0 });
+        } catch (err) {
+            this.log.error(`Cannot send message: ${err}`);
+            // As text: an Error object arrives as {} (or, from axios, with the URL and the API key)
+            this.reply(obj, { error: err instanceof Error ? err.message : String(err) });
         }
     }
 
