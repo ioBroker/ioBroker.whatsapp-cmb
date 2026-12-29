@@ -54,7 +54,7 @@ If you want to send emojis please refer to https://www.callmebot.com/uncategoriz
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
-### **WORK IN PROGRESS**
+### 1.2.3 (2026-12-29)
 - (@FabulousGee) A message that CallMeBot did not send because the quota is exhausted (HTTP 200 with "Message not sent") is now reported as an error instead of success
 - (@FabulousGee) A message that contains the word "ERROR" is no longer reported as failed
 - (@FabulousGee) A request to CallMeBot is aborted after 30 seconds, so `send` is always answered
@@ -73,14 +73,6 @@ If you want to send emojis please refer to https://www.callmebot.com/uncategoriz
 
 ### 1.1.0 (2026-11-19)
 - (bluefox) Added the message `help`: a description of all messages for AI agents (e.g. pi-agent), and `common.supportedMessages.help`
-
-### 1.0.0 (2026-10-13)
-- (ioBroker-Bot) Adapter requires js-controller >= 6.0.11 now.
-- (bluefox) The adapter was refactored to TypeScript and JsonConfig
-- (bluefox) Breaking: Node.js >= 22.19, js-controller >= 6.0.11 and admin >= 7.0.0 are required now
-- (bluefox) Replaced the deprecated `request` package with `axios`
-- (bluefox) The Blockly block was migrated to TypeScript and works again with the current Blockly editor
-- (bluefox) Blockly: an empty message no longer breaks the script, the log shows the phone number value
 
 [Older changelogs can be found there](CHANGELOG_OLD.md)
 

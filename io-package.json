@@ -1,8 +1,21 @@
 {
   "common": {
     "name": "whatsapp-cmb",
-    "version": "1.2.2",
+    "version": "1.2.3",
     "news": {
+      "1.2.3": {
+        "en": "A message that CallMeBot did not send because the quota is exhausted (HTTP 200 with \"Message not sent\") is now reported as an error instead of success\nA message that contains the word \"ERROR\" is no longer reported as failed\nA request to CallMeBot is aborted after 30 seconds, so `send` is always answered",
+        "de": "Eine Nachricht, die CallMeBot wegen eines erschöpften Kontingents nicht gesendet hat (HTTP 200 mit \"Message not sent\"), wird jetzt als Fehler statt als Erfolg gemeldet\nEine Nachricht, die das Wort \"ERROR\" enthält, wird nicht mehr als fehlgeschlagen gemeldet\nEine Anfrage an CallMeBot wird nach 30 Sekunden abgebrochen, sodass `send` immer beantwortet wird",
+        "ru": "Сообщение, которое CallMeBot не отправил из-за исчерпанной квоты (HTTP 200 с текстом \"Message not sent\"), теперь считается ошибкой, а не успехом\nСообщение, содержащее слово \"ERROR\", больше не считается неотправленным\nЗапрос к CallMeBot прерывается через 30 секунд, поэтому на `send` всегда приходит ответ",
+        "pt": "Uma mensagem que o CallMeBot não enviou porque a cota está esgotada (HTTP 200 com \"Message not sent\") agora é comunicada como erro em vez de sucesso\nUma mensagem que contém a palavra \"ERROR\" já não é comunicada como falhada\nUm pedido ao CallMeBot é cancelado após 30 segundos, por isso `send` recebe sempre uma resposta",
+        "nl": "Een bericht dat CallMeBot niet heeft verzonden omdat het quotum is opgebruikt (HTTP 200 met \"Message not sent\"), wordt nu als fout gemeld in plaats van als geslaagd\nEen bericht dat het woord \"ERROR\" bevat, wordt niet langer als mislukt gemeld\nEen verzoek aan CallMeBot wordt na 30 seconden afgebroken, zodat `send` altijd wordt beantwoord",
+        "fr": "Un message que CallMeBot n'a pas envoyé parce que le quota est épuisé (HTTP 200 avec \"Message not sent\") est maintenant signalé comme une erreur et non comme un succès\nUn message contenant le mot \"ERROR\" n'est plus signalé comme un échec\nUne requête à CallMeBot est interrompue après 30 secondes, `send` reçoit donc toujours une réponse",
+        "it": "Un messaggio che CallMeBot non ha inviato perché la quota è esaurita (HTTP 200 con \"Message not sent\") viene ora segnalato come errore anziché come successo\nUn messaggio che contiene la parola \"ERROR\" non viene più segnalato come non riuscito\nUna richiesta a CallMeBot viene interrotta dopo 30 secondi, quindi `send` riceve sempre una risposta",
+        "es": "Un mensaje que CallMeBot no envió porque la cuota está agotada (HTTP 200 con \"Message not sent\") ahora se notifica como error en lugar de éxito\nUn mensaje que contiene la palabra \"ERROR\" ya no se notifica como fallido\nUna solicitud a CallMeBot se cancela tras 30 segundos, por lo que `send` siempre recibe una respuesta",
+        "pl": "Wiadomość, której CallMeBot nie wysłał z powodu wyczerpanego limitu (HTTP 200 z \"Message not sent\"), jest teraz zgłaszana jako błąd, a nie jako sukces\nWiadomość zawierająca słowo \"ERROR\" nie jest już zgłaszana jako nieudana\nŻądanie do CallMeBot jest przerywane po 30 sekundach, więc `send` zawsze otrzymuje odpowiedź",
+        "uk": "Повідомлення, яке CallMeBot не надіслав через вичерпану квоту (HTTP 200 з текстом \"Message not sent\"), тепер вважається помилкою, а не успіхом\nПовідомлення, що містить слово \"ERROR\", більше не вважається ненадісланим\nЗапит до CallMeBot переривається через 30 секунд, тому на `send` завжди надходить відповідь",
+        "zh-cn": "CallMeBot 因配额用尽而未发送的消息（HTTP 200，内容为 \"Message not sent\"）现在报告为错误，而不是成功\n包含 \"ERROR\" 一词的消息不再报告为发送失败\n对 CallMeBot 的请求会在 30 秒后中止，因此 `send` 始终会得到答复"
+      },
       "1.2.2": {
         "en": "The API key is stored encrypted and hidden from other adapters (`encryptedNative`, `protectedNative`); a key stored in plain text by an older version is encrypted at the first start. It is no longer written into the debug log, and the settings show it as a password field\nCorrected and completed the translations of the Blockly block (the recipient was called \"user name\" in several languages; Ukrainian and Chinese were missing)\nUpdated admin dependency to >= 7.6.20",
         "de": "Der API-Schlüssel wird verschlüsselt gespeichert und ist für andere Adapter nicht lesbar (`encryptedNative`, `protectedNative`); ein Schlüssel, den eine ältere Version im Klartext gespeichert hat, wird beim ersten Start verschlüsselt. Er steht nicht mehr im Debug-Log, und die Einstellungen zeigen ihn als Passwortfeld\nDie Übersetzungen des Blockly-Blocks korrigiert und vervollständigt (der Empfänger hieß in mehreren Sprachen „Benutzername“; Ukrainisch und Chinesisch fehlten)\nadmin-Abhängigkeit auf >= 7.6.20 aktualisiert",
@@ -80,19 +93,6 @@
         "pl": "Odpowiedź na aktualny numer telefonu",
         "zh-cn": "电话号码网站",
         "uk": "Зверніться до веб-сайту, щоб дізнатися поточний номер телефону"
-      },
-      "0.2.2": {
-        "en": "Fix message encoding",
-        "de": "Korrigieren Sie die Nachrichtencodierung",
-        "ru": "Исправить кодировку сообщений",
-        "pt": "Corrigir a codificação da mensagem",
-        "nl": "Berichtcodering repareren",
-        "fr": "Correction de l'encodage des messages",
-        "it": "Correggi la codifica dei messaggi",
-        "es": "Arreglar la codificación de mensajes",
-        "pl": "Napraw kodowanie wiadomości",
-        "zh-cn": "修复消息编码",
-        "uk": "Виправити кодування повідомлень"
       }
     },
     "titleLang": {
