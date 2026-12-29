@@ -60,6 +60,13 @@ tests.integration(path.join(__dirname, '..'), {
                 assert.deepStrictEqual(answer, { result: 'Message sent', ok: true, sent: 0 });
                 assert.ok(!harness.getLogs().some(log => log.message.includes(KEY)), 'the key is not logged');
             }).timeout(30000);
+
+            it('creates lastMessageTime and leaves it empty while nothing was sent', async () => {
+                const obj = await harness.objects.getObjectAsync('whatsapp-cmb.0.lastMessageTime');
+                assert.strictEqual(obj?.common.role, 'value.time');
+                assert.strictEqual(obj.common.write, false);
+                assert.ok(!(await harness.states.getStateAsync('whatsapp-cmb.0.lastMessageTime'))?.val);
+            });
         });
 
         suite('API key stored encrypted', getHarness => {
