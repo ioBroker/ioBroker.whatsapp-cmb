@@ -1,8 +1,21 @@
 {
   "common": {
     "name": "whatsapp-cmb",
-    "version": "1.2.3",
+    "version": "1.3.0",
     "news": {
+      "1.3.0": {
+        "en": "Added the state `lastMessageTime`: the time of the last message that CallMeBot accepted, so scripts can keep a pause between messages (#203)\nDescribed the rate limit of CallMeBot in the documentation (#203)",
+        "de": "Den Datenpunkt `lastMessageTime` hinzugefügt: die Zeit der letzten Nachricht, die CallMeBot angenommen hat, damit Skripte eine Pause zwischen Nachrichten einhalten können (#203)\nDas Sendelimit von CallMeBot in der Dokumentation beschrieben (#203)",
+        "ru": "Добавлено состояние `lastMessageTime`: время последнего сообщения, принятого CallMeBot, чтобы скрипты могли выдерживать паузу между сообщениями (#203)\nВ документации описано ограничение частоты отправки CallMeBot (#203)",
+        "pt": "Adicionado o estado `lastMessageTime`: a hora da última mensagem que o CallMeBot aceitou, para que os scripts possam manter uma pausa entre mensagens (#203)\nDescrito o limite de envio do CallMeBot na documentação (#203)",
+        "nl": "De status `lastMessageTime` toegevoegd: het tijdstip van het laatste bericht dat CallMeBot heeft geaccepteerd, zodat scripts een pauze tussen berichten kunnen aanhouden (#203)\nDe verzendlimiet van CallMeBot beschreven in de documentatie (#203)",
+        "fr": "Ajout de l'état `lastMessageTime` : l'heure du dernier message accepté par CallMeBot, afin que les scripts puissent respecter une pause entre les messages (#203)\nDescription de la limite d'envoi de CallMeBot dans la documentation (#203)",
+        "it": "Aggiunto lo stato `lastMessageTime`: l'ora dell'ultimo messaggio accettato da CallMeBot, così gli script possono rispettare una pausa tra i messaggi (#203)\nDescritto il limite di invio di CallMeBot nella documentazione (#203)",
+        "es": "Se ha añadido el estado `lastMessageTime`: la hora del último mensaje que CallMeBot aceptó, para que los scripts puedan mantener una pausa entre mensajes (#203)\nSe ha descrito el límite de envío de CallMeBot en la documentación (#203)",
+        "pl": "Dodano stan `lastMessageTime`: czas ostatniej wiadomości zaakceptowanej przez CallMeBot, dzięki czemu skrypty mogą zachować przerwę między wiadomościami (#203)\nOpisano limit wysyłania CallMeBot w dokumentacji (#203)",
+        "uk": "Додано стан `lastMessageTime`: час останнього повідомлення, яке прийняв CallMeBot, щоб скрипти могли витримувати паузу між повідомленнями (#203)\nУ документації описано обмеження частоти надсилання CallMeBot (#203)",
+        "zh-cn": "新增状态 `lastMessageTime`：CallMeBot 接受的最后一条消息的时间，以便脚本在消息之间保持间隔 (#203)\n在文档中说明了 CallMeBot 的发送频率限制 (#203)"
+      },
       "1.2.3": {
         "en": "A message that CallMeBot did not send because the quota is exhausted (HTTP 200 with \"Message not sent\") is now reported as an error instead of success\nA message that contains the word \"ERROR\" is no longer reported as failed\nA request to CallMeBot is aborted after 30 seconds, so `send` is always answered",
         "de": "Eine Nachricht, die CallMeBot wegen eines erschöpften Kontingents nicht gesendet hat (HTTP 200 mit \"Message not sent\"), wird jetzt als Fehler statt als Erfolg gemeldet\nEine Nachricht, die das Wort \"ERROR\" enthält, wird nicht mehr als fehlgeschlagen gemeldet\nEine Anfrage an CallMeBot wird nach 30 Sekunden abgebrochen, sodass `send` immer beantwortet wird",
@@ -80,19 +93,6 @@
         "pl": "Ważne: Node.js 18 i kontroler js- 5.0.19 jest wymagane co najmniej\nTraktuje wszystkie kody odpowiedzi inne niż 200 jako błędy",
         "uk": "Важливо: Node.js 18 і js-controller 5.0.19 потрібно принаймні\nПовідомляти всі коди відповіді, крім 200 помилок",
         "zh-cn": "重要:至少需要18号节点和5.0.19号节点控制器\n将200以外所有响应代码作为错误处理"
-      },
-      "0.2.3": {
-        "en": "Refer to website for current phone number",
-        "de": "Website für aktuelle Telefonnummer verweisen",
-        "ru": "Ссылка на сайт для текущего номера телефона",
-        "pt": "Consulte o site para o número de telefone atual",
-        "nl": "Refer naar website",
-        "fr": "Consulter le site web pour le numéro de téléphone actuel",
-        "it": "Fare riferimento al sito web per il numero di telefono corrente",
-        "es": "Consulte el sitio web para el número de teléfono actual",
-        "pl": "Odpowiedź na aktualny numer telefonu",
-        "zh-cn": "电话号码网站",
-        "uk": "Зверніться до веб-сайту, щоб дізнатися поточний номер телефону"
       }
     },
     "titleLang": {

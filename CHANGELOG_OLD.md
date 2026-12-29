@@ -1,4 +1,7 @@
 # Older changes
+## 1.1.0 (2026-11-19)
+- (bluefox) Added the message `help`: a description of all messages for AI agents (e.g. pi-agent), and `common.supportedMessages.help`
+
 ## 1.0.0 (2026-10-13)
 - (ioBroker-Bot) Adapter requires js-controller >= 6.0.11 now.
 - (bluefox) The adapter was refactored to TypeScript and JsonConfig
