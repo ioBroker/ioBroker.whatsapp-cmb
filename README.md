@@ -54,6 +54,11 @@ If you want to send emojis please refer to https://www.callmebot.com/uncategoriz
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
+### **WORK IN PROGRESS**
+- (@FabulousGee) A message that CallMeBot did not send because the quota is exhausted (HTTP 200 with "Message not sent") is now reported as an error instead of success
+- (@FabulousGee) A message that contains the word "ERROR" is no longer reported as failed
+- (@FabulousGee) A request to CallMeBot is aborted after 30 seconds, so `send` is always answered
+
 ### 1.2.2 (2026-12-13)
 - (@GermanBluefox) The API key is stored encrypted and hidden from other adapters (`encryptedNative`, `protectedNative`); a key stored in plain text by an older version is encrypted at the first start. It is no longer written into the debug log, and the settings show it as a password field
 - (@GermanBluefox) Corrected and completed the translations of the Blockly block (the recipient was called "user name" in several languages; Ukrainian and Chinese were missing)
