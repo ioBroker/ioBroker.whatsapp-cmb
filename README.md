@@ -47,6 +47,24 @@ parameters for AI agents (e.g. ioBroker.pi-agent) and script authors, and the li
 
 ![Blockly](img/blockly.png)
 
+### Rate limit
+CallMeBot limits how often messages can be sent: users report that the same text sent again within about 10 seconds is
+rejected with the HTTP status 503 and `Oops! Too many requests...`. The adapter does not repeat a rejected message, it
+logs the error and returns it in the answer of `send`.
+
+The state `whatsapp-cmb.0.lastMessageTime` contains the time (in milliseconds) of the last message that CallMeBot
+accepted, no matter to which number it was sent. It is empty until the first message. A script can use it to keep the pause:
+```
+const last = getState('whatsapp-cmb.0.lastMessageTime').val || 0;
+if (Date.now() - last > 10000) {
+    sendTo('whatsapp-cmb.0', 'send', { text: 'My message' }, answer => {
+        if (answer.error) {
+            log(`Not sent: ${answer.error}`, 'warn');
+        }
+    });
+}
+```
+
 If you want to send emojis please refer to https://www.callmebot.com/uncategorized/how-to-use-emoticos-with-the-api/
 
 ## Changelog
@@ -54,6 +72,10 @@ If you want to send emojis please refer to https://www.callmebot.com/uncategoriz
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
+### **WORK IN PROGRESS**
+- (@GermanBluefox) Added the state `lastMessageTime`: the time of the last message that CallMeBot accepted, so scripts can keep a pause between messages (#203)
+- (@GermanBluefox) Described the rate limit of CallMeBot in the documentation (#203)
+
 ### 1.2.3 (2026-12-29)
 - (@FabulousGee) A message that CallMeBot did not send because the quota is exhausted (HTTP 200 with "Message not sent") is now reported as an error instead of success
 - (@FabulousGee) A message that contains the word "ERROR" is no longer reported as failed

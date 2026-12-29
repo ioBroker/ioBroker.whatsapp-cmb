@@ -202,6 +202,16 @@ class WhatsappCmbAdapter extends utils.Adapter {
             // eslint-disable-next-line @typescript-eslint/only-throw-error
             throw error;
         }
+        await this.updateLastMessageTime();
+    }
+
+    /** Lets scripts keep the pause that CallMeBot demands. The message is sent already, so an error is only logged */
+    private async updateLastMessageTime(): Promise<void> {
+        try {
+            await this.setState('lastMessageTime', { val: Date.now(), ack: true });
+        } catch (e) {
+            this.log.warn(`Cannot write "lastMessageTime": ${(e as Error).message}`);
+        }
     }
 }
 

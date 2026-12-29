@@ -235,6 +235,30 @@
         "role": "state"
       },
       "native": {}
+    },
+    {
+      "_id": "lastMessageTime",
+      "type": "state",
+      "common": {
+        "name": {
+          "en": "Time of the last sent message",
+          "de": "Zeitpunkt der letzten gesendeten Nachricht",
+          "ru": "Время последнего отправленного сообщения",
+          "pt": "Hora da última mensagem enviada",
+          "nl": "Tijdstip van het laatst verzonden bericht",
+          "fr": "Heure du dernier message envoyé",
+          "it": "Ora dell'ultimo messaggio inviato",
+          "es": "Hora del último mensaje enviado",
+          "pl": "Czas ostatniej wysłanej wiadomości",
+          "uk": "Час останнього надісланого повідомлення",
+          "zh-cn": "最后一条已发送消息的时间"
+        },
+        "type": "number",
+        "role": "value.time",
+        "read": true,
+        "write": false
+      },
+      "native": {}
     }
   ]
 }

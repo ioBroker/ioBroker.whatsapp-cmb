@@ -47,6 +47,8 @@ There is deliberately **no `prepare` script** — `npm ci`/`npm install` does no
 - **State** `whatsapp-cmb.<n>.sendMessage` (instance object from `io-package.json`): a non-ack write with a truthy value sends `String(val)` to `defaultPhone`. Only subscribed when an `apikey` is configured.
 - **Message** `sendTo('whatsapp-cmb.0', 'send', { text, phone? })` or `sendTo(..., 'send', 'text')`. Answers `{ result: 'Message sent' }` or `{ error }`. Without an `apikey` the answer is `{ error, reason: 'NOT_CONFIGURED' }`, unknown commands get `NOT_SUPPORTED`. `help` and `getRecipients` work without an `apikey`; the full list of commands is in `src/lib/help.ts`, keep it in sync with `onMessage`.
 
+**State** `lastMessageTime` (`value.time`, read-only): written in `sendMessageToWhatsApp` after CallMeBot accepted a message, before `send` is answered. Rejected messages do not change it.
+
 ### Intentional legacy behavior (do not "fix" silently)
 
 - Missing phone number in `send` → warns and still answers `{ result: 'Message sent' }`.

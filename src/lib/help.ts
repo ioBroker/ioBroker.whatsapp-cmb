@@ -31,7 +31,10 @@ Commands (sendTo whatsapp-cmb.0):
 - help: this text and the list of commands {help, commands: [{command, write, standard?}]}.
 Other commands are answered with {error, reason: "NOT_SUPPORTED"}.
 
-States (whatsapp-cmb.0.*): sendMessage: writing a text with ack false sends it to the phone number of the settings.
+States (whatsapp-cmb.0.*):
+- sendMessage: writing a text with ack false sends it to the phone number of the settings.
+- lastMessageTime (read-only): time in ms of the last message that CallMeBot accepted, to any number; null before the
+  first one. CallMeBot rejects the same text sent again within about 10 seconds ("Too many requests").
 
 How to talk to the user:
 - Without phone the message goes to the number of the settings. Ask for the number when the user means someone
