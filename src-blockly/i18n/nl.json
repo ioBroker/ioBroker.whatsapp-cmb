@@ -1,13 +1,13 @@
 {
     "whatsapp-cmb": "WhatsApp CMB",
     "whatsapp-cmb_message": "bericht",
-    "whatsapp-cmb_phone": "Ontvanger (optioneel)",
-    "whatsapp-cmb_anyInstance": "alle instanties",
-    "whatsapp-cmb_tooltip": "Bericht naar WhatsApp sturen via de CallMeBot-API",
+    "whatsapp-cmb_phone": "Ontvanger (telefoonnummer, optioneel)",
+    "whatsapp-cmb_anyInstance": "Alle instanties",
+    "whatsapp-cmb_tooltip": "WhatsApp-bericht via CallMeBot verzenden",
     "whatsapp-cmb_log": "logniveau",
     "whatsapp-cmb_log_none": "geen",
     "whatsapp-cmb_log_info": "info",
     "whatsapp-cmb_log_debug": "debug",
     "whatsapp-cmb_log_warn": "waarschuwing",
-    "whatsapp-cmb_log_error": "fout"
+    "whatsapp-cmb_log_error": "error"
 }

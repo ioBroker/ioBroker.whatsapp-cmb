@@ -102,13 +102,13 @@ ${logText}`;
   var de_default = {
     "whatsapp-cmb": "WhatsApp CMB",
     "whatsapp-cmb_message": "Nachricht",
-    "whatsapp-cmb_phone": "Empfänger (optional)",
-    "whatsapp-cmb_anyInstance": "alle Instanzen",
-    "whatsapp-cmb_tooltip": "Nachricht über die CallMeBot-API an WhatsApp senden",
-    "whatsapp-cmb_log": "Loglevel",
+    "whatsapp-cmb_phone": "Empfänger (Telefonnummer, optional)",
+    "whatsapp-cmb_anyInstance": "Alle Instanzen",
+    "whatsapp-cmb_tooltip": "WhatsApp-Nachricht über CallMeBot senden",
+    "whatsapp-cmb_log": "Log-Stufe",
     "whatsapp-cmb_log_none": "keins",
-    "whatsapp-cmb_log_info": "info",
-    "whatsapp-cmb_log_debug": "debug",
+    "whatsapp-cmb_log_info": "Info",
+    "whatsapp-cmb_log_debug": "Debug",
     "whatsapp-cmb_log_warn": "Warnung",
     "whatsapp-cmb_log_error": "Fehler"
   };
@@ -117,9 +117,9 @@ ${logText}`;
   var en_default = {
     "whatsapp-cmb": "WhatsApp CMB",
     "whatsapp-cmb_message": "message",
-    "whatsapp-cmb_phone": "Recipient (optional)",
-    "whatsapp-cmb_anyInstance": "all instances",
-    "whatsapp-cmb_tooltip": "Send message to WhatsApp via CallMeBot API",
+    "whatsapp-cmb_phone": "Recipient (phone number, optional)",
+    "whatsapp-cmb_anyInstance": "All instances",
+    "whatsapp-cmb_tooltip": "Send a WhatsApp message via CallMeBot",
     "whatsapp-cmb_log": "log level",
     "whatsapp-cmb_log_none": "none",
     "whatsapp-cmb_log_info": "info",
@@ -132,13 +132,13 @@ ${logText}`;
   var es_default = {
     "whatsapp-cmb": "WhatsApp CMB",
     "whatsapp-cmb_message": "mensaje",
-    "whatsapp-cmb_phone": "Destinatario (opcional)",
-    "whatsapp-cmb_anyInstance": "todas las instancias",
-    "whatsapp-cmb_tooltip": "Enviar un mensaje a WhatsApp a través de la API de CallMeBot",
+    "whatsapp-cmb_phone": "Destinatario (número de teléfono, opcional)",
+    "whatsapp-cmb_anyInstance": "Todas las instancias",
+    "whatsapp-cmb_tooltip": "Enviar un mensaje de WhatsApp a través de CallMeBot",
     "whatsapp-cmb_log": "nivel de registro",
     "whatsapp-cmb_log_none": "ninguno",
     "whatsapp-cmb_log_info": "info",
-    "whatsapp-cmb_log_debug": "depuración",
+    "whatsapp-cmb_log_debug": "debug",
     "whatsapp-cmb_log_warn": "advertencia",
     "whatsapp-cmb_log_error": "error"
   };
@@ -147,120 +147,120 @@ ${logText}`;
   var fr_default = {
     "whatsapp-cmb": "WhatsApp CMB",
     "whatsapp-cmb_message": "message",
-    "whatsapp-cmb_phone": "Destinataire (facultatif)",
-    "whatsapp-cmb_anyInstance": "toutes les instances",
-    "whatsapp-cmb_tooltip": "Envoyer un message à WhatsApp via l'API CallMeBot",
-    "whatsapp-cmb_log": "niveau de journal",
+    "whatsapp-cmb_phone": "Destinataire (numéro de téléphone, facultatif)",
+    "whatsapp-cmb_anyInstance": "Toutes les instances",
+    "whatsapp-cmb_tooltip": "Envoyer un message WhatsApp via CallMeBot",
+    "whatsapp-cmb_log": "niveau de journalisation",
     "whatsapp-cmb_log_none": "aucun",
     "whatsapp-cmb_log_info": "info",
-    "whatsapp-cmb_log_debug": "débogage",
+    "whatsapp-cmb_log_debug": "debug",
     "whatsapp-cmb_log_warn": "avertissement",
-    "whatsapp-cmb_log_error": "erreur"
+    "whatsapp-cmb_log_error": "error"
   };
 
   // src-blockly/i18n/it.json
   var it_default = {
     "whatsapp-cmb": "WhatsApp CMB",
     "whatsapp-cmb_message": "messaggio",
-    "whatsapp-cmb_phone": "Destinatario (facoltativo)",
-    "whatsapp-cmb_anyInstance": "tutte le istanze",
-    "whatsapp-cmb_tooltip": "Invia un messaggio a WhatsApp tramite l'API CallMeBot",
+    "whatsapp-cmb_phone": "Destinatario (numero di telefono, facoltativo)",
+    "whatsapp-cmb_anyInstance": "Tutte le istanze",
+    "whatsapp-cmb_tooltip": "Invia un messaggio WhatsApp tramite CallMeBot",
     "whatsapp-cmb_log": "livello di log",
     "whatsapp-cmb_log_none": "nessuno",
     "whatsapp-cmb_log_info": "info",
     "whatsapp-cmb_log_debug": "debug",
     "whatsapp-cmb_log_warn": "avviso",
-    "whatsapp-cmb_log_error": "errore"
+    "whatsapp-cmb_log_error": "error"
   };
 
   // src-blockly/i18n/nl.json
   var nl_default = {
     "whatsapp-cmb": "WhatsApp CMB",
     "whatsapp-cmb_message": "bericht",
-    "whatsapp-cmb_phone": "Ontvanger (optioneel)",
-    "whatsapp-cmb_anyInstance": "alle instanties",
-    "whatsapp-cmb_tooltip": "Bericht naar WhatsApp sturen via de CallMeBot-API",
+    "whatsapp-cmb_phone": "Ontvanger (telefoonnummer, optioneel)",
+    "whatsapp-cmb_anyInstance": "Alle instanties",
+    "whatsapp-cmb_tooltip": "WhatsApp-bericht via CallMeBot verzenden",
     "whatsapp-cmb_log": "logniveau",
     "whatsapp-cmb_log_none": "geen",
     "whatsapp-cmb_log_info": "info",
     "whatsapp-cmb_log_debug": "debug",
     "whatsapp-cmb_log_warn": "waarschuwing",
-    "whatsapp-cmb_log_error": "fout"
+    "whatsapp-cmb_log_error": "error"
   };
 
   // src-blockly/i18n/pl.json
   var pl_default = {
     "whatsapp-cmb": "WhatsApp CMB",
     "whatsapp-cmb_message": "wiadomość",
-    "whatsapp-cmb_phone": "Odbiorca (opcjonalnie)",
-    "whatsapp-cmb_anyInstance": "wszystkie instancje",
-    "whatsapp-cmb_tooltip": "Wyślij wiadomość do WhatsApp przez API CallMeBot",
+    "whatsapp-cmb_phone": "Odbiorca (numer telefonu, opcjonalnie)",
+    "whatsapp-cmb_anyInstance": "Wszystkie instancje",
+    "whatsapp-cmb_tooltip": "Wysyła wiadomość WhatsApp przez CallMeBot",
     "whatsapp-cmb_log": "poziom logowania",
     "whatsapp-cmb_log_none": "brak",
     "whatsapp-cmb_log_info": "info",
     "whatsapp-cmb_log_debug": "debug",
     "whatsapp-cmb_log_warn": "ostrzeżenie",
-    "whatsapp-cmb_log_error": "błąd"
+    "whatsapp-cmb_log_error": "error"
   };
 
   // src-blockly/i18n/pt.json
   var pt_default = {
     "whatsapp-cmb": "WhatsApp CMB",
     "whatsapp-cmb_message": "mensagem",
-    "whatsapp-cmb_phone": "Destinatário (opcional)",
-    "whatsapp-cmb_anyInstance": "todas as instâncias",
-    "whatsapp-cmb_tooltip": "Enviar mensagem para o WhatsApp através da API CallMeBot",
-    "whatsapp-cmb_log": "nível de registo",
+    "whatsapp-cmb_phone": "Destinatário (número de telefone, opcional)",
+    "whatsapp-cmb_anyInstance": "Todas as instâncias",
+    "whatsapp-cmb_tooltip": "Enviar uma mensagem de WhatsApp pelo CallMeBot",
+    "whatsapp-cmb_log": "nível de log",
     "whatsapp-cmb_log_none": "nenhum",
     "whatsapp-cmb_log_info": "info",
-    "whatsapp-cmb_log_debug": "depuração",
+    "whatsapp-cmb_log_debug": "debug",
     "whatsapp-cmb_log_warn": "aviso",
-    "whatsapp-cmb_log_error": "erro"
+    "whatsapp-cmb_log_error": "error"
   };
 
   // src-blockly/i18n/ru.json
   var ru_default = {
     "whatsapp-cmb": "WhatsApp CMB",
     "whatsapp-cmb_message": "сообщение",
-    "whatsapp-cmb_phone": "Получатель (необязательно)",
-    "whatsapp-cmb_anyInstance": "все экземпляры",
-    "whatsapp-cmb_tooltip": "Отправить сообщение в WhatsApp через CallMeBot API",
+    "whatsapp-cmb_phone": "Получатель (номер телефона, необязательно)",
+    "whatsapp-cmb_anyInstance": "Все экземпляры",
+    "whatsapp-cmb_tooltip": "Отправляет сообщение WhatsApp через CallMeBot",
     "whatsapp-cmb_log": "уровень журнала",
     "whatsapp-cmb_log_none": "нет",
-    "whatsapp-cmb_log_info": "инфо",
-    "whatsapp-cmb_log_debug": "отладка",
-    "whatsapp-cmb_log_warn": "предупреждение",
-    "whatsapp-cmb_log_error": "ошибка"
+    "whatsapp-cmb_log_info": "info",
+    "whatsapp-cmb_log_debug": "debug",
+    "whatsapp-cmb_log_warn": "warning",
+    "whatsapp-cmb_log_error": "error"
   };
 
   // src-blockly/i18n/uk.json
   var uk_default = {
     "whatsapp-cmb": "WhatsApp CMB",
     "whatsapp-cmb_message": "повідомлення",
-    "whatsapp-cmb_phone": "Одержувач (необов'язково)",
-    "whatsapp-cmb_anyInstance": "усі екземпляри",
-    "whatsapp-cmb_tooltip": "Надіслати повідомлення у WhatsApp через CallMeBot API",
+    "whatsapp-cmb_phone": "Одержувач (номер телефону, необов’язково)",
+    "whatsapp-cmb_anyInstance": "Усі екземпляри",
+    "whatsapp-cmb_tooltip": "Надсилає повідомлення WhatsApp через CallMeBot",
     "whatsapp-cmb_log": "рівень журналу",
     "whatsapp-cmb_log_none": "немає",
-    "whatsapp-cmb_log_info": "інфо",
-    "whatsapp-cmb_log_debug": "налагодження",
+    "whatsapp-cmb_log_info": "info",
+    "whatsapp-cmb_log_debug": "debug",
     "whatsapp-cmb_log_warn": "попередження",
-    "whatsapp-cmb_log_error": "помилка"
+    "whatsapp-cmb_log_error": "error"
   };
 
   // src-blockly/i18n/zh-cn.json
   var zh_cn_default = {
     "whatsapp-cmb": "WhatsApp CMB",
     "whatsapp-cmb_message": "消息",
-    "whatsapp-cmb_phone": "收件人（可选）",
+    "whatsapp-cmb_phone": "收件人（电话号码，可选）",
     "whatsapp-cmb_anyInstance": "所有实例",
-    "whatsapp-cmb_tooltip": "通过 CallMeBot API 向 WhatsApp 发送消息",
+    "whatsapp-cmb_tooltip": "通过 CallMeBot 发送 WhatsApp 消息",
     "whatsapp-cmb_log": "日志级别",
     "whatsapp-cmb_log_none": "无",
-    "whatsapp-cmb_log_info": "信息",
-    "whatsapp-cmb_log_debug": "调试",
-    "whatsapp-cmb_log_warn": "警告",
-    "whatsapp-cmb_log_error": "错误"
+    "whatsapp-cmb_log_info": "info",
+    "whatsapp-cmb_log_debug": "debug",
+    "whatsapp-cmb_log_warn": "warning",
+    "whatsapp-cmb_log_error": "error"
   };
 
   // src-blockly/words.ts
