@@ -1,13 +1,13 @@
 {
     "whatsapp-cmb": "WhatsApp CMB",
     "whatsapp-cmb_message": "消息",
-    "whatsapp-cmb_phone": "收件人（可选）",
+    "whatsapp-cmb_phone": "收件人（电话号码，可选）",
     "whatsapp-cmb_anyInstance": "所有实例",
-    "whatsapp-cmb_tooltip": "通过 CallMeBot API 向 WhatsApp 发送消息",
+    "whatsapp-cmb_tooltip": "通过 CallMeBot 发送 WhatsApp 消息",
     "whatsapp-cmb_log": "日志级别",
     "whatsapp-cmb_log_none": "无",
-    "whatsapp-cmb_log_info": "信息",
-    "whatsapp-cmb_log_debug": "调试",
-    "whatsapp-cmb_log_warn": "警告",
-    "whatsapp-cmb_log_error": "错误"
+    "whatsapp-cmb_log_info": "info",
+    "whatsapp-cmb_log_debug": "debug",
+    "whatsapp-cmb_log_warn": "warning",
+    "whatsapp-cmb_log_error": "error"
 }

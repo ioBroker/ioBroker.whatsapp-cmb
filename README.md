@@ -7,7 +7,7 @@
 
 ![Test and Release](https://github.com/ioBroker/ioBroker.whatsapp-cmb/workflows/Test%20and%20Release/badge.svg)
 [![Translation status](https://weblate.iobroker.net/widgets/adapters/-/whatsapp-cmb/svg-badge.svg)](https://weblate.iobroker.net/engage/adapters/?utm_source=widget)
-[![Downloads](https://img.shields.io/npm/dm/iobroker.whatsapp-cmb.svg)](https://www.npmjs.com/package/iobroker.node-red)
+[![Downloads](https://img.shields.io/npm/dm/iobroker.whatsapp-cmb.svg)](https://www.npmjs.com/package/iobroker.whatsapp-cmb)
 
 **This adapter uses Sentry libraries to automatically report exceptions and code errors to the developers.** For more details and for information how to disable the error reporting see [Sentry-Plugin Documentation](https://github.com/ioBroker/plugin-sentry#plugin-sentry)! Sentry reporting is used starting with js-controller 3.0.
 
@@ -31,7 +31,7 @@ Example:
 ![Example](img/whatsapp.jpg)
 
 ### Usage
-There are two possibilities to send a messages:
+There are two possibilities to send a message:
 - via `whatsapp-cmb.0.sendMessage`. Just write some text into this state and the message will be sent to default number, that was configured in settings dialog.
 - via message from javascript adapter:
 ```
@@ -72,6 +72,11 @@ If you want to send emojis please refer to https://www.callmebot.com/uncategoriz
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
+
+### **WORK IN PROGRESS**
+
+- (@Apollon77) Revised all texts and the translations
+
 ### 1.3.0 (2026-12-29)
 - (@GermanBluefox) Added the state `lastMessageTime`: the time of the last message that CallMeBot accepted, so scripts can keep a pause between messages (#203)
 - (@GermanBluefox) Described the rate limit of CallMeBot in the documentation (#203)

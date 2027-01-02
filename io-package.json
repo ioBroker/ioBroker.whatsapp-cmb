@@ -5,7 +5,7 @@
     "news": {
       "1.3.0": {
         "en": "Added the state `lastMessageTime`: the time of the last message that CallMeBot accepted, so scripts can keep a pause between messages (#203)\nDescribed the rate limit of CallMeBot in the documentation (#203)",
-        "de": "Den Datenpunkt `lastMessageTime` hinzugefügt: die Zeit der letzten Nachricht, die CallMeBot angenommen hat, damit Skripte eine Pause zwischen Nachrichten einhalten können (#203)\nDas Sendelimit von CallMeBot in der Dokumentation beschrieben (#203)",
+        "de": "Den Zustand `lastMessageTime` hinzugefügt: die Zeit der letzten Nachricht, die CallMeBot angenommen hat, damit Skripte eine Pause zwischen Nachrichten einhalten können (#203)\nDas Sendelimit von CallMeBot in der Dokumentation beschrieben (#203)",
         "ru": "Добавлено состояние `lastMessageTime`: время последнего сообщения, принятого CallMeBot, чтобы скрипты могли выдерживать паузу между сообщениями (#203)\nВ документации описано ограничение частоты отправки CallMeBot (#203)",
         "pt": "Adicionado o estado `lastMessageTime`: a hora da última mensagem que o CallMeBot aceitou, para que os scripts possam manter uma pausa entre mensagens (#203)\nDescrito o limite de envio do CallMeBot na documentação (#203)",
         "nl": "De status `lastMessageTime` toegevoegd: het tijdstip van het laatste bericht dat CallMeBot heeft geaccepteerd, zodat scripts een pauze tussen berichten kunnen aanhouden (#203)\nDe verzendlimiet van CallMeBot beschreven in de documentatie (#203)",
@@ -101,25 +101,25 @@
       "ru": "WhatsApp CallMeBot",
       "pt": "WhatsApp CallMeBot",
       "nl": "WhatsApp CallMeBot",
-      "fr": "Appel WhatsApp",
+      "fr": "WhatsApp CallMeBot",
       "it": "WhatsApp CallMeBot",
       "es": "WhatsApp CallMeBot",
       "pl": "WhatsApp CallMeBot",
-      "zh-cn": "WhatsApp的CallMeBot",
+      "zh-cn": "WhatsApp CallMeBot",
       "uk": "WhatsApp CallMeBot"
     },
     "desc": {
-      "en": "Allows to send to your whatsapp the messages from ioBroker",
-      "de": "Ermöglicht das Senden der Nachrichten von ioBroker an Ihre WhatsApp",
-      "ru": "Позволяет отправлять на ваш WhatsApp сообщения от ioBroker",
-      "pt": "Permite enviar para o seu whatsapp as mensagens do ioBroker",
-      "nl": "Hiermee kunt u de berichten van ioBroker naar uw WhatsApp sturen",
-      "fr": "Permet d'envoyer à votre WhatsApp les messages d'ioBroker",
-      "it": "Permette di inviare al tuo whatsapp i messaggi di ioBroker",
-      "es": "Permite enviar a tu whatsapp los mensajes de ioBroker",
-      "pl": "Pozwala wysyłać do WhatsApp wiadomości od ioBroker",
-      "zh-cn": "允许将来自ioBroker的消息发送到您的whatsapp",
-      "uk": "Дозволяє надсилати на ваш WhatsApp повідомлення з ioBroker"
+      "en": "Sends messages from ioBroker to WhatsApp via CallMeBot",
+      "de": "Sendet Nachrichten von ioBroker über CallMeBot an WhatsApp",
+      "ru": "Отправляет сообщения из ioBroker в WhatsApp через CallMeBot",
+      "pt": "Envia mensagens do ioBroker para o WhatsApp pelo CallMeBot",
+      "nl": "Verzendt berichten van ioBroker naar WhatsApp via CallMeBot",
+      "fr": "Envoie des messages d’ioBroker vers WhatsApp via CallMeBot",
+      "it": "Invia messaggi da ioBroker a WhatsApp tramite CallMeBot",
+      "es": "Envía mensajes de ioBroker a WhatsApp a través de CallMeBot",
+      "pl": "Wysyła wiadomości z ioBroker do WhatsApp przez CallMeBot",
+      "zh-cn": "通过 CallMeBot 将 ioBroker 的消息发送到 WhatsApp",
+      "uk": "Надсилає повідомлення з ioBroker у WhatsApp через CallMeBot"
     },
     "authors": [
       "bluefox <dogafox@gmail.com>"

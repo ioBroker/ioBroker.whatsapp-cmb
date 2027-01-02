@@ -1,13 +1,13 @@
 {
     "whatsapp-cmb": "WhatsApp CMB",
     "whatsapp-cmb_message": "messaggio",
-    "whatsapp-cmb_phone": "Destinatario (facoltativo)",
-    "whatsapp-cmb_anyInstance": "tutte le istanze",
-    "whatsapp-cmb_tooltip": "Invia un messaggio a WhatsApp tramite l'API CallMeBot",
+    "whatsapp-cmb_phone": "Destinatario (numero di telefono, facoltativo)",
+    "whatsapp-cmb_anyInstance": "Tutte le istanze",
+    "whatsapp-cmb_tooltip": "Invia un messaggio WhatsApp tramite CallMeBot",
     "whatsapp-cmb_log": "livello di log",
     "whatsapp-cmb_log_none": "nessuno",
     "whatsapp-cmb_log_info": "info",
     "whatsapp-cmb_log_debug": "debug",
     "whatsapp-cmb_log_warn": "avviso",
-    "whatsapp-cmb_log_error": "errore"
+    "whatsapp-cmb_log_error": "error"
 }

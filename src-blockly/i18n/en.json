@@ -1,9 +1,9 @@
 {
     "whatsapp-cmb": "WhatsApp CMB",
     "whatsapp-cmb_message": "message",
-    "whatsapp-cmb_phone": "Recipient (optional)",
-    "whatsapp-cmb_anyInstance": "all instances",
-    "whatsapp-cmb_tooltip": "Send message to WhatsApp via CallMeBot API",
+    "whatsapp-cmb_phone": "Recipient (phone number, optional)",
+    "whatsapp-cmb_anyInstance": "All instances",
+    "whatsapp-cmb_tooltip": "Send a WhatsApp message via CallMeBot",
     "whatsapp-cmb_log": "log level",
     "whatsapp-cmb_log_none": "none",
     "whatsapp-cmb_log_info": "info",
